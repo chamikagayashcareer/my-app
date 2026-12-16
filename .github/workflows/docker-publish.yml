@@ -52,7 +52,7 @@ jobs:
       - name: Update image version in Kubernetes Deployment
         env:
           NEW_IMAGE: "${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ steps.meta.outputs.tag }}"
-          MANIFEST_PATH: "k8s-manifests/apps/my-app/deployment.yaml"
+          MANIFEST_PATH: "./deployment.yaml"
         run: |
           yq -i '.spec.template.spec.containers[0].image = strenv(NEW_IMAGE)' "$MANIFEST_PATH"
 
