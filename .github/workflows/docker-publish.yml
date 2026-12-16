@@ -52,7 +52,7 @@ jobs:
       - name: Update image version in Kubernetes Deployment
         env:
           NEW_IMAGE: "${{ secrets.DOCKERHUB_USERNAME }}/my-app:${{ steps.meta.outputs.tag }}"
-          MANIFEST_PATH: "deployment.yaml"
+          MANIFEST_PATH: "k8s-manifests/deployment.yaml"
         run: |
           yq -i '.spec.template.spec.containers[0].image = strenv(NEW_IMAGE)' "$MANIFEST_PATH"
 
@@ -67,6 +67,6 @@ jobs:
             exit 0
           fi
 
-          git add apps/my-app/deployment.yaml
+          git add deployment.yaml
           git commit -m "chore(my-app): update image to ${{ steps.meta.outputs.tag }}"
           git push origin main
