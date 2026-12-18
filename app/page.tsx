@@ -93,6 +93,7 @@ const MOVIES: Movie[] = [
   },
 ];
 
+
 const THEATERS: Theater[] = [
   {
     id: "t1",
@@ -281,8 +282,8 @@ export default function Home() {
                   key={movie.id}
                   onClick={() => handleSelectMovie(movie)}
                   className={`group flex flex-col overflow-hidden rounded-xl border text-left transition ${isSelected
-                      ? "border-rose-500 shadow-lg ring-2 ring-rose-500/30"
-                      : "border-zinc-200 bg-white hover:shadow-md"
+                    ? "border-rose-500 shadow-lg ring-2 ring-rose-500/30"
+                    : "border-zinc-200 bg-white hover:shadow-md"
                     }`}
                 >
                   {/* Stylized Poster Card */}
@@ -361,8 +362,8 @@ export default function Home() {
                       key={fmt}
                       onClick={() => setSelectedFormat(fmt)}
                       className={`rounded-full px-3.5 py-1 text-xs font-semibold transition ${selectedFormat === fmt
-                          ? "bg-rose-600 text-white"
-                          : "border border-zinc-300 bg-white text-zinc-700 hover:border-rose-400"
+                        ? "bg-rose-600 text-white"
+                        : "border border-zinc-300 bg-white text-zinc-700 hover:border-rose-400"
                         }`}
                     >
                       {fmt}
@@ -405,8 +406,8 @@ export default function Home() {
                               setIsConfirmed(false);
                             }}
                             className={`rounded-md border px-3 py-1.5 text-xs font-semibold transition ${active
-                                ? "border-emerald-600 bg-emerald-600 text-white"
-                                : "border-emerald-500/60 bg-white text-emerald-700 hover:bg-emerald-50"
+                              ? "border-emerald-600 bg-emerald-600 text-white"
+                              : "border-emerald-500/60 bg-white text-emerald-700 hover:bg-emerald-50"
                               }`}
                           >
                             {time}
@@ -486,10 +487,10 @@ export default function Home() {
                                   }
                                   title={`${seatId} (${rowObj.tier}) - LKR ${rowObj.price}`}
                                   className={`flex h-7 w-7 items-center justify-center rounded-sm border text-[11px] font-semibold transition ${isBooked
-                                      ? "cursor-not-allowed border-zinc-300 bg-zinc-200 text-zinc-400"
-                                      : isSelected
-                                        ? "border-emerald-700 bg-emerald-600 text-white shadow-sm"
-                                        : "border-emerald-500 bg-white text-emerald-700 hover:bg-emerald-50"
+                                    ? "cursor-not-allowed border-zinc-300 bg-zinc-200 text-zinc-400"
+                                    : isSelected
+                                      ? "border-emerald-700 bg-emerald-600 text-white shadow-sm"
+                                      : "border-emerald-500 bg-white text-emerald-700 hover:bg-emerald-50"
                                     } ${i === 4 ? "mr-4" : ""}`}
                                 >
                                   {seatNum}
